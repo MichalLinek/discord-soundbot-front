@@ -1,0 +1,15 @@
+<div style="overflow-y: auto;height: 100%; overflow-x: hidden;">
+    @for (file of data(); track file.id) {
+    <button [cdkContextMenuTriggerFor]="inner" style="margin:8px;" mat-button mat-flat-button
+        (click)="playSound(file.path)" matBadge="❤️">{{file.name}}</button>
+    <ng-template #inner>
+        <div class="example-menu" cdkMenu>
+            <button class="example-menu-item" cdkMenuItem (click)="removeFromFavourites(file.id)">💔 Remove from
+                Favourites</button>
+        </div>
+    </ng-template>
+    }
+    @empty {
+    <span style="    color: var(--mat-sidenav-content-text-color, var(--mat-sys-on-background));">
+        {{ 'Files not found'}}</span>
+    }

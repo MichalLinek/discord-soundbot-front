@@ -1,0 +1,59 @@
+<div style="height: 100%; width: 100%; display:flex; flex-direction: column; background:inherit  ">
+  <div style="display: flex; align-items: center; padding: 0 16px; justify-content: space-between;">
+    <div style="display:flex; align-items: center">
+      <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+        <a mat-tab-link routerLink="/home" routerLinkActive #rla1="routerLinkActive" [active]="rla1.isActive">
+          <mat-icon style="margin-right:8px">home</mat-icon>
+          Home
+        </a>
+
+        <a mat-tab-link routerLink="/favourites" routerLinkActive #rla2="routerLinkActive" [active]="rla2.isActive">
+          <mat-icon style="margin-right:8px">favorite</mat-icon>
+          Favourites
+        </a>
+      </nav>
+    </div>
+    <div style="display: flex; align-items: center; gap:16px ">
+
+      <mat-slide-toggle [(ngModel)]="darkMode" name="darkMode" (ngModelChange)="updateLocalStorage($event)"
+        style="color:white !important" #darkModeSwitch></mat-slide-toggle>
+
+      <button mat-icon-button [matMenuTriggerFor]="themeMenu">
+        <mat-icon>format_color_fill</mat-icon>
+      </button>
+      <button mat-icon-button (click)="refreshData()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+
+  </div>
+  <mat-tab-nav-panel #tabPanel style="padding:16px; display:flex; height: 100%; overflow:auto">
+    <router-outlet />
+  </mat-tab-nav-panel>
+
+</div>
+
+<mat-menu #themeMenu="matMenu">
+  <button mat-menu-item (click)="setTheme('red-theme')">
+    <span>Red</span>
+  </button>
+  <button mat-menu-item (click)="setTheme('azure-theme')">
+    <span>Azure</span>
+  </button>
+  <button mat-menu-item (click)="setTheme('green-theme')">
+    <span>Green</span>
+  </button>
+  <button mat-menu-item (click)="setTheme('yellow-theme')">
+    <span>Yellow</span>
+  </button>
+  <button mat-menu-item (click)="setTheme('cyan-theme')">
+    <span>Cyan</span>
+  </button>
+
+  <button mat-menu-item (click)="setTheme('magenta-theme')">
+    <span>Magenta</span>
+  </button>
+  <button mat-menu-item (click)="setTheme('orange-theme')">
+    <span>Orange</span>
+  </button>
+</mat-menu>

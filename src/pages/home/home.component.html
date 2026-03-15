@@ -1,0 +1,47 @@
+<mat-drawer-container class="example-container">
+  <mat-drawer mode="side" opened #drawer>
+    @if (data()) {
+    <mat-selection-list [multiple]="false" [(ngModel)]="selectedCategory" (selectionChange)="categoryChanged()">
+      @for (item of data().data; track $index) {
+      <mat-list-option [value]="item.id">{{item.name}}</mat-list-option>
+      }
+    </mat-selection-list>
+    }
+  </mat-drawer>
+  <mat-drawer-content>
+    <div style="height: 100%;margin-left:16px; display:flex; flex-direction: column;">
+      <mat-form-field style="width: 100%">
+        <mat-label>Search</mat-label>
+        <input matInput placeholder="Search (Ctrl + K)" #inputSearch [(ngModel)]="searchText">
+
+        @if (searchText()) {
+        <button tabIndex="-1" mat-icon-button matSuffix aria-label=" Clear" (click)="searchText.set('')">
+          <mat-icon>close</mat-icon>
+        </button>
+
+        }
+      </mat-form-field>
+      <div style="overflow-y: auto;height: 100%; overflow-x: hidden;">
+        @for (file of filesVisible(); track file.id) {
+        <button [cdkContextMenuTriggerFor]="inner" style="margin:8px;" mat-button mat-flat-button
+          (click)="playSound(file.path)" [matBadge]="favouriteItemsSet().has(file.id) ? '❤️': ''">{{file.name}}</button>
+        <ng-template #inner>
+          <div class="example-menu" cdkMenu>
+            @if (!favouriteItemsSet().has(file.id)) {
+            <button class="example-menu-item" cdkMenuItem (click)="addToFavourites(file.id)">❤️ Add to
+              Favourites</button>
+            }
+            @else {
+            <button class="example-menu-item" cdkMenuItem (click)="removeFromFavourites(file.id)">💔 Remove from
+              Favourites</button>
+            }
+          </div>
+        </ng-template>
+        }
+        @empty {
+        {{ 'Files not found'}}
+        }
+      </div>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>
