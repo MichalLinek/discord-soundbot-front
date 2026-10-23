@@ -1,12 +1,23 @@
 import { CdkContextMenuTrigger, CdkMenu, CdkMenuItem } from '@angular/cdk/menu';
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, HostListener, inject, Signal, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  HostListener,
+  inject,
+  Signal,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatBadgeModule } from '@angular/material/badge';
-import { MatButtonModule } from "@angular/material/button";
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatListModule } from "@angular/material/list";
+import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
@@ -21,35 +32,51 @@ import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-home',
-  imports: [MatTabsModule, RouterModule, MatBadgeModule, CdkContextMenuTrigger, CdkMenu, CdkMenuItem, MatButtonModule, MatListModule, MatSidenavModule, MatIconModule, MatInputModule, FormsModule, MatMenuModule, MatSlideToggleModule],
+  imports: [
+    MatTabsModule,
+    RouterModule,
+    MatBadgeModule,
+    CdkContextMenuTrigger,
+    CdkMenu,
+    CdkMenuItem,
+    MatButtonModule,
+    MatListModule,
+    MatSidenavModule,
+    MatIconModule,
+    MatInputModule,
+    FormsModule,
+    MatMenuModule,
+    MatSlideToggleModule,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
-  searchInput = viewChild<ElementRef<HTMLInputElement>>("inputSearch");
+  searchInput = viewChild<ElementRef<HTMLInputElement>>('inputSearch');
   soundService = inject(SoundService);
   localStorageService = inject(LocalStorageService);
   readonly dialog = inject(MatDialog);
   favouriteItemsSet = signal<Set<number>>(new Set<number>());
-  themeService = inject(ThemeService)
+  themeService = inject(ThemeService);
   data = signal<DataModel>({
-    data: []
+    data: [],
   });
 
   collator = new Intl.Collator('pl', {
-    sensitivity: 'base'
+    sensitivity: 'base',
   });
 
   searchText = signal<string>('');
   selectedCategory = signal<number[]>([-1]);
   filesVisible: Signal<FileModel[]> = computed(() => {
     return this.filterSounds();
-  })
+  });
 
   @HostListener('document:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
-    const isCtrlK = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
+    const isCtrlK =
+      (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
     if (isCtrlK) {
       event.preventDefault();
       this.searchInput()?.nativeElement.focus();
@@ -61,17 +88,19 @@ export class HomeComponent {
   }
 
   constructor() {
-    this.favouriteItemsSet.set(new Set(this.localStorageService.getItem('favouriteItems')));
-    this.soundService.getFiles().subscribe(data => {
+    this.favouriteItemsSet.set(
+      new Set(this.localStorageService.getItem('favouriteItems')),
+    );
+    this.soundService.getFiles().subscribe((data) => {
       console.log(data);
       this.data.set(data);
     });
 
     effect(() => {
       if (this.searchText()) {
-        this.selectedCategory.set([-1])
+        this.selectedCategory.set([-1]);
       }
-    })
+    });
   }
 
   playSound(path: string) {
@@ -83,30 +112,34 @@ export class HomeComponent {
       return [];
     }
 
-    const selectedCat = this.selectedCategory().length ? this.selectedCategory()[0] : -1
+    const selectedCat = this.selectedCategory().length
+      ? this.selectedCategory()[0]
+      : -1;
     const categories: CategoryModel[] = [];
     if (selectedCat >= 0) {
-      const category = this.data().data.find(x => x.id === selectedCat);
-      if (category)
-        categories.push(category);
-    }
-    else {
+      const category = this.data().data.find((x) => x.id === selectedCat);
+      if (category) categories.push(category);
+    } else {
       categories.push(...this.data().data);
     }
 
-    return categories.flatMap(x => x.choices).filter(x => this.includesInsensitive(x.name, this.searchText()));
+    return categories
+      .flatMap((x) => x.choices)
+      .filter((x) => this.includesInsensitive(x.name, this.searchText()));
   }
 
   addToFavourites(fileId: number) {
-    const items: number[] = this.localStorageService.getItem('favouriteItems') || [];
+    const items: number[] =
+      this.localStorageService.getItem('favouriteItems') || [];
     this.localStorageService.setItem('favouriteItems', [...items, fileId]);
     const set = this.favouriteItemsSet();
     set.add(fileId);
   }
 
   removeFromFavourites(fileId: number) {
-    const items: number[] = this.localStorageService.getItem('favouriteItems') || [];
-    const newItems = items.filter(x => x !== fileId);
+    const items: number[] =
+      this.localStorageService.getItem('favouriteItems') || [];
+    const newItems = items.filter((x) => x !== fileId);
     this.localStorageService.setItem('favouriteItems', newItems);
     const set = this.favouriteItemsSet();
     set.delete(fileId);
@@ -115,9 +148,9 @@ export class HomeComponent {
   private normalize(text: string) {
     return text
       .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/ł/g, "l");
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ł/g, 'l');
   }
 
   private includesInsensitive(text: string, query: string) {

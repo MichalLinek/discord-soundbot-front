@@ -1,5 +1,5 @@
-import { CategoryModel } from "./category-model.interface";
+import { CategoryModel } from './category-model.interface';
 
 export interface DataModel {
-    data: CategoryModel[];
+  data: CategoryModel[];
 }

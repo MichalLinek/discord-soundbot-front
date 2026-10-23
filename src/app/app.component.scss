@@ -1,54 +1,58 @@
 .example-container {
-    width: auto;
-    height: 100%;
-    flex-grow: 1;
+  width: auto;
+  height: 100%;
+  flex-grow: 1;
 }
 
 :host {
-    background-color: var(--mat-sidenav-container-background-color, var(--mat-sys-surface))
+  background-color: var(
+    --mat-sidenav-container-background-color,
+    var(--mat-sys-surface)
+  );
 }
 
-
 .example-context-area {
-    display: inline-grid;
-    // border: 2px dashed black;
+  display: inline-grid;
 }
 
 .example-context-area .example-context-area {
-    margin: 100px;
-    width: 200px;
-    height: 100px;
+  margin: 100px;
+  width: 200px;
+  height: 100px;
 }
 
 .example-menu {
-    display: inline-flex;
-    flex-direction: column;
-    min-width: 180px;
-    max-width: 280px;
-    background-color: var(--mat-sidenav-container-background-color, var(--mat-sys-surface));
-    padding: 6px 0;
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 180px;
+  max-width: 280px;
+  background-color: var(
+    --mat-sidenav-container-background-color,
+    var(--mat-sys-surface)
+  );
+  padding: 6px 0;
 }
 
 .example-menu-item {
-    background-color: transparent;
-    cursor: pointer;
-    border: none;
+  background-color: transparent;
+  cursor: pointer;
+  border: none;
 
-    user-select: none;
-    min-width: 64px;
-    line-height: 36px;
-    padding: 0 16px;
+  user-select: none;
+  min-width: 64px;
+  line-height: 36px;
+  padding: 0 16px;
 
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-    flex: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex: 1;
 }
 
 .example-menu-item:hover {
-    background-color: rgb(208, 208, 208);
+  background-color: rgb(208, 208, 208);
 }
 
 .example-menu-item:active {
-    background-color: rgb(170, 170, 170);
+  background-color: rgb(170, 170, 170);
 }

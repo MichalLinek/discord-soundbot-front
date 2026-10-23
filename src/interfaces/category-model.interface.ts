@@ -1,7 +1,7 @@
-import { FileModel } from "./file-model.interface";
+import { FileModel } from './file-model.interface';
 
 export interface CategoryModel {
-    name: string,
-    id: number,
-    choices: FileModel[]
+  name: string;
+  id: number;
+  choices: FileModel[];
 }

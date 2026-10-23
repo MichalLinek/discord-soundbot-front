@@ -1,83 +1,110 @@
 /* You can add global styles to this file, and also import other style files */
-@use '@angular/material' as mat;
+@use "@angular/material" as mat;
 //$my-primary: mat.theme(mat.$azure-palette);
 // $light-theme: mat.theme((color: (primary: mat.$azure-palette )));
 // $dark-theme: mat.theme((color: (primary: mat.$orange-palette, theme-type: dark)));
 
-
 body {
-    .mat-badge-content {
-        background: transparent;
-    }
+  .mat-badge-content {
+    background: transparent;
+  }
 
-    &.dark-mode {
-        color-scheme: dark !important;
-    }
+  &.dark-mode {
+    color-scheme: dark !important;
+  }
 
-    &.red-theme {
-        color-scheme: light;
-        @include mat.theme((color: mat.$red-palette,
-                typography: Roboto,
-                density: 0));
-    }
+  &.red-theme {
+    color-scheme: light;
+    @include mat.theme(
+      (
+        color: mat.$red-palette,
+        typography: Roboto,
+        density: 0,
+      )
+    );
+  }
 
-    &.green-theme {
-        color-scheme: light;
-        @include mat.theme((color: mat.$green-palette,
-                typography: Roboto,
-                density: 0));
-    }
+  &.green-theme {
+    color-scheme: light;
+    @include mat.theme(
+      (
+        color: mat.$green-palette,
+        typography: Roboto,
+        density: 0,
+      )
+    );
+  }
 
-    &.azure-theme {
-        color-scheme: light;
-        @include mat.theme((color: mat.$azure-palette,
-                typography: Roboto,
-                density: 0));
-    }
+  &.azure-theme {
+    color-scheme: light;
+    @include mat.theme(
+      (
+        color: mat.$azure-palette,
+        typography: Roboto,
+        density: 0,
+      )
+    );
+  }
 
+  &.yellow-theme {
+    color-scheme: light;
+    @include mat.theme(
+      (
+        color: mat.$yellow-palette,
+        typography: Roboto,
+        density: 0,
+      )
+    );
+  }
 
-    &.yellow-theme {
-        color-scheme: light;
-        @include mat.theme((color: mat.$yellow-palette,
-                typography: Roboto,
-                density: 0));
-    }
+  &.magenta-theme {
+    color-scheme: light;
+    @include mat.theme(
+      (
+        color: mat.$magenta-palette,
+        typography: Roboto,
+        density: 0,
+      )
+    );
+  }
 
-    &.magenta-theme {
-        color-scheme: light;
-        @include mat.theme((color: mat.$magenta-palette,
-                typography: Roboto,
-                density: 0));
-    }
+  &.orange-theme {
+    color-scheme: light;
+    @include mat.theme(
+      (
+        color: mat.$orange-palette,
+        typography: Roboto,
+        density: 0,
+      )
+    );
+  }
 
-    &.orange-theme {
-        color-scheme: light;
-        @include mat.theme((color: mat.$orange-palette,
-                typography: Roboto,
-                density: 0));
-    }
-
-    &.cyan-theme {
-        color-scheme: light;
-        @include mat.theme((color: mat.$cyan-palette,
-                typography: Roboto,
-                density: 0));
-    }
+  &.cyan-theme {
+    color-scheme: light;
+    @include mat.theme(
+      (
+        color: mat.$cyan-palette,
+        typography: Roboto,
+        density: 0,
+      )
+    );
+  }
 }
 
 html,
 body {
-    height: 100%;
+  height: 100%;
 }
 
 body {
-    color-scheme: light;
-    @include mat.theme((color: mat.$red-palette,
-            typography: Roboto,
-            density: 0));
-}
-
-body {
-    margin: 0;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: mat.$red-palette,
+      typography: Roboto,
+      density: 0,
+    )
+  );
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
 }

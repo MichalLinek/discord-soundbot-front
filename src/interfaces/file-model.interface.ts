@@ -1,5 +1,5 @@
 export interface FileModel {
-    name: string;
-    path: string;
-    id: number;
+  name: string;
+  path: string;
+  id: number;
 }
